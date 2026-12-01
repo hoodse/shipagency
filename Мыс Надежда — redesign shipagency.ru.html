@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мыс Надежда — судовое агентирование в Мурманске</title>
+<meta name="description" content="Судовое агентирование, бункеровка, крюинг, снабжение, сюрвей, фрахтование и экспедирование в порту Мурманск.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F6F7; --fg:#10283A; --muted:#51697A; --card:#FFFFFF; --line:#D3DDE2;
+  --navy:#0F2D44; --sea:#1D6A86; --ice:#E6EEF1; --buoy:#C93A2E; --brass:#E0A93B;
+  --head:"Unbounded","Golos Text",system-ui,sans-serif; --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0B1B27;--fg:#E4EDF1;--muted:#93A9B6;--card:#122736;--line:#24394A;--ice:#16303F;--sea:#5DB3CF;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0B1B27;--fg:#E4EDF1;--muted:#93A9B6;--card:#122736;--line:#24394A;--ice:#16303F;--sea:#5DB3CF;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:30}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navy);color:#fff}
+.bar{display:flex;align-items:center;gap:24px;min-height:64px}
+.brand{font:600 15px/1.1 var(--head);text-decoration:none;white-space:nowrap}
+.brand small{display:block;font:400 11px/1.3 var(--body);color:#9DB6C4;margin-top:3px}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav a{padding:8px 12px;border-radius:6px;text-decoration:none;font-size:15px;color:#D6E3EA;white-space:nowrap}
+nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.lang{display:flex;border:1px solid rgba(255,255,255,.3);border-radius:6px;overflow:hidden;font-size:13px}
+.lang a{padding:6px 10px;text-decoration:none;color:#D6E3EA}
+.lang a[aria-current]{background:#fff;color:var(--navy);font-weight:600}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero svg{position:absolute;right:-60px;top:0;height:100%;width:62%;min-width:520px;opacity:.9}
+.hero .wrap{position:relative;padding-top:88px;padding-bottom:96px}
+.hero h1{font:600 clamp(30px,5.2vw,60px)/1.08 var(--head);margin:0 0 24px;max-width:15em;letter-spacing:-.01em}
+.hero p{max-width:34em;font-size:19px;color:#C3D5DF;margin:0 0 36px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:14px 24px;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid transparent}
+.btn.main{background:var(--brass);color:#10283A}
+.btn.main:hover{background:#F0BC52}
+.btn.alt{border-color:rgba(255,255,255,.45);color:#fff}
+.btn.alt:hover{background:rgba(255,255,255,.1)}
+.coords{margin-top:56px;font:500 13px/1.4 var(--body);color:#8FB0C2;display:flex;gap:28px;flex-wrap:wrap}
+.coords b{color:#fff;font-weight:500}
+
+/* sections */
+section{padding:84px 0}
+h2{font:600 clamp(24px,3.4vw,38px)/1.15 var(--head);margin:0 0 16px;letter-spacing:-.01em}
+.lead{color:var(--muted);max-width:38em;margin:0 0 44px}
+.tint{background:var(--ice)}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(2,1fr);column-gap:56px;border-top:2px solid var(--fg)}
+.srv{display:grid;grid-template-columns:44px 1fr;gap:4px 16px;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.srv svg{grid-row:span 2;width:32px;height:32px;stroke:var(--sea);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-top:3px}
+.srv strong{font:600 18px/1.3 var(--head);font-size:17px}
+.srv span{color:var(--muted);font-size:15.5px}
+.srv:hover strong{color:var(--sea)}
+
+/* port */
+.ports{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.port{background:var(--navy);color:#fff;border-radius:14px;padding:32px 28px 28px;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;min-height:190px;position:relative;overflow:hidden}
+.port:nth-child(2){background:var(--sea)}
+.port:nth-child(3){background:#2A4B63}
+.port h3{font:600 24px/1.2 var(--head);margin:0}
+.port span{font-size:15px;color:#D2E2EA}
+.port:hover{transform:translateY(-3px)}
+.port{transition:transform .2s}
+
+/* news */
+.news{display:grid;grid-template-columns:2fr 1fr;gap:56px;align-items:start}
+.item{display:grid;grid-template-columns:104px 1fr;gap:24px;padding:24px 0;border-top:1px solid var(--line);text-decoration:none}
+.item:last-child{border-bottom:1px solid var(--line)}
+time{font:500 14px/1.5 var(--body);color:var(--muted);padding-top:3px}
+.item h3{font:600 19px/1.35 var(--body);margin:0 0 6px}
+.item p{margin:0;color:var(--muted);font-size:15.5px}
+.item:hover h3{color:var(--sea);text-decoration:underline;text-underline-offset:4px}
+aside .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:16px}
+aside h3{font:600 16px/1.3 var(--head);margin:0 0 10px}
+aside p{margin:0 0 12px;color:var(--muted);font-size:15.5px}
+aside a.link{font-weight:600;color:var(--sea)}
+
+/* projects & docs */
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:32px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:36px}
+.panel h3{font:600 22px/1.25 var(--head);margin:0 0 12px}
+.panel p{margin:0 0 20px;color:var(--muted)}
+.panel .row{display:flex;gap:20px;flex-wrap:wrap}
+.panel .row a{font-weight:600;color:var(--sea)}
+.soon{display:inline-block;margin-top:4px;padding:4px 10px;border-radius:99px;background:var(--ice);color:var(--muted);font-size:13.5px}
+
+/* contact */
+.contact{background:var(--navy);color:#fff}
+.contact .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:64px}
+.contact h2{color:#fff}
+.legal{color:#9DB6C4;margin:0 0 28px;font-size:16px}
+dl{margin:0;display:grid;grid-template-columns:110px 1fr;gap:12px 16px}
+dt{color:#8FB0C2;font-size:15px}
+dd{margin:0;font-size:19px;font-weight:500}
+dd a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+dd a:hover{border-color:var(--brass)}
+.f{display:grid;gap:14px}
+.f label{display:grid;gap:6px;font-size:14px;color:#B7CBD6}
+.f input,.f textarea{font:inherit;font-size:16px;padding:13px 14px;border-radius:8px;border:1px solid #35556B;background:#0A2234;color:#fff;width:100%}
+.f textarea{min-height:120px;resize:vertical}
+.f input:focus,.f textarea:focus{border-color:var(--brass)}
+.f button{font:inherit;font-weight:600;cursor:pointer}
+.f .r{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* footer */
+footer{background:#0A1F2F;color:#9DB6C4;padding:56px 0 40px;font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(5,1fr);gap:32px}
+footer h4{font:600 13px/1.3 var(--head);color:#fff;margin:0 0 14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+.end{margin-top:44px;padding-top:24px;border-top:1px solid #1F384B;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .services,.two,.contact .grid,.news{grid-template-columns:1fr}
+  .ports{grid-template-columns:1fr}
+  .cols{grid-template-columns:repeat(2,1fr)}
+  .hero svg{opacity:.35;width:120%}
+  .contact .grid{gap:40px}
+  section{padding:60px 0}
+  .bar{gap:12px}
+  .brand small{display:none}
+}
+@media (max-width:560px){
+  .item{grid-template-columns:1fr;gap:4px}
+  .f .r{grid-template-columns:1fr}
+  dl{grid-template-columns:1fr;gap:2px 0}
+  dd{margin-bottom:12px}
+  .wrap{padding:0 18px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.port{transition:none}}
+.route{stroke-dasharray:5 7;animation:dash 2.4s ease-out 1 both}
+@keyframes dash{from{stroke-dashoffset:480}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.route{animation:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">Мыс Надежда<small>Судовое агентирование</small></a>
+    <nav aria-label="Основное меню">
+      <a href="#about">О компании</a>
+      <a href="#news">Новости</a>
+      <a href="#services">Услуги</a>
+      <a href="#port">Порт Мурманск</a>
+      <a href="http://www.shipagency.ru/main/gallery-2/">Галерея</a>
+      <a href="http://www.shipagency.ru/main/loran/">LORAN</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="lang" aria-label="Язык">
+      <a href="http://www.shipagency.ru/main/" aria-current="true">RU</a>
+      <a href="http://www.shipagency.ru/en/main/">EN</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <svg viewBox="0 0 700 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#6FA3BB" stroke-opacity=".28" stroke-width="1">
+      <path d="M0 80H700M0 180H700M0 280H700M0 380H700M0 480H700"/>
+      <path d="M100 0V560M240 0V560M380 0V560M520 0V560M660 0V560"/>
+      <circle cx="470" cy="300" r="70"/><circle cx="470" cy="300" r="140"/><circle cx="470" cy="300" r="210"/>
+    </g>
+    <path d="M470 300L470 90M470 300L618 448M470 300L322 448M470 300L470 510M470 300L260 300M470 300L680 300" stroke="#6FA3BB" stroke-opacity=".35"/>
+    <path class="route" d="M40 500C180 470 230 360 330 340S430 300 470 300" fill="none" stroke="#E0A93B" stroke-width="2.5"/>
+    <circle cx="470" cy="300" r="9" fill="#C93A2E"/><circle cx="470" cy="300" r="20" fill="none" stroke="#C93A2E" stroke-width="2"/>
+    <text x="496" y="296" fill="#fff" font-size="15" font-family="Golos Text,sans-serif" font-weight="600">Мурманск</text>
+  </svg>
+  <div class="wrap">
+    <h1>Мы проведём ваше судно через порт Мурманск</h1>
+    <p>Судовое агентирование, снабжение, бункеровка, крюинг и экспедирование в рыбном, торговом и пассажирском портах Мурманска.</p>
+    <div class="btns">
+      <a class="btn main" href="#contacts">Связаться с нами</a>
+      <a class="btn alt" href="#services">Все услуги</a>
+    </div>
+    <div class="coords"><span><b>68°58′ с. ш.</b> 33°05′ в. д.</span><span>Тел. <b>[8152] 456127</b></span><span><b>info@shipagency.ru</b></span></div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap two" style="grid-template-columns:1fr 1fr;gap:56px;align-items:start">
+    <div>
+      <h2>ООО «Мыс Надежда»</h2>
+      <p class="lead" style="margin-bottom:24px">Группа компаний «Мыс Надежды» работает в Мурманске и обслуживает суда в рыбном и торговом портах.</p>
+      <div class="row" style="display:flex;gap:20px;flex-wrap:wrap">
+        <a href="http://www.shipagency.ru/main/about/" class="btn main">О компании</a>
+        <a href="http://www.shipagency.ru/main/about/personal-2/" class="btn" style="border-color:var(--line)">Сотрудники</a>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Технический менеджмент</h3>
+      <p>Наши специалисты оказывают услуги по техническому менеджменту судов.</p>
+      <a href="http://www.shipagency.ru/texnicheskij-menedzhment/" style="font-weight:600;color:var(--sea)">Подробнее о проекте</a>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="tint">
+  <div class="wrap">
+    <h2>Услуги</h2>
+    <p class="lead">Восемь направлений, которые закрывают весь заход судна: от встречи на рейде до отправки груза.</p>
+    <div class="services">
+      <a class="srv" href="http://www.shipagency.ru/main/services-2/shipping-agency-service-2/">
+        <svg viewBox="0 0 32 32"><path d="M16 4v18M10 10h12M6 20c0 5 5 8 10 8s10-3 10-8"/><circle cx="16" cy="7" r="2"/></svg>
+        <strong>Агентирование</strong><span>Сопровождение судна в порту и взаимодействие с властями</span></a>
+      <a class="srv" href="http://www.shipagency.ru/main/services-2/bunkering-2/">
+        <svg viewBox="0 0 32 32"><path d="M8 6h10v20H8zM18 10h4l3 4v12h-7M11 11h4"/></svg>
+        <strong>Бункеровка</strong><span>Заправка судов топливом</span></a>
+      <a class="srv" href="http://www.shipagency.ru/main/services-2/delivery-crew-2/">
+        <svg viewBox="0 0 32 32"><path d="M4 22h24M7 22l2-8h14l2 8M12 14V8h8v6"/><circle cx="10" cy="25" r="1.6"/><circle cx="22" cy="25" r="1.6"/></svg>
+        <strong>Доставка экипажа</strong><span>Смена экипажей и доставка моряков</span></a>
+      <a class="srv" href="http://www.shipagency.ru/main/services-2/crewing-2/">
+        <svg viewBox="0 0 32 32"><circle cx="11" cy="11" r="4"/><circle cx="23" cy="12" r="3"/><path d="M4 26c0-5 3-8 7-8s7 3 7 8M19 20c4-1 8 1 9 6"/></svg>
+        <strong>Крюинг</strong><span>Подбор и направление судовых экипажей</span></a>
+      <a class="srv" href="http://www.shipagency.ru/main/services-2/supply-2/">
+        <svg viewBox="0 0 32 32"><path d="M5 11l11-6 11 6v14l-11 4-11-4zM5 11l11 5 11-5M16 16v13"/></svg>
+        <strong>Снабжение</strong><span>Снабжение и обслуживание судов</span></a>
+      <a class="srv" href="http://www.shipagency.ru/main/services-2/survey-2/">
+        <svg viewBox="0 0 32 32"><circle cx="14" cy="14" r="8"/><path d="M20 20l8 8M11 14l2.5 2.5L18 12"/></svg>
+        <strong>Сюрвей</strong><span>Осмотр и экспертиза судов и грузов</span></a>
+      <a class="srv" href="http://www.shipagency.ru/main/services-2/chartering-2/">
+        <svg viewBox="0 0 32 32"><path d="M16 4v18M16 6l9 14H16M16 10L9 20h7M5 24h22l-3 4H8z"/></svg>
+        <strong>Фрахтование</strong><span>Подбор судна под перевозку груза</span></a>
+      <a class="srv" href="http://www.shipagency.ru/main/services-2/forwarding-2/">
+        <svg viewBox="0 0 32 32"><path d="M3 9h16v13H3zM19 13h5l5 5v4H19M8 25a2.5 2.5 0 105 0M21 25a2.5 2.5 0 105 0"/></svg>
+        <strong>Экспедирование</strong><span>Организация перевозки и оформление грузов</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="port">
+  <div class="wrap">
+    <h2>Порт Мурманск</h2>
+    <p class="lead">Работаем во всех трёх портах города. Выберите свой, чтобы узнать подробнее.</p>
+    <div class="ports">
+      <a class="port" href="http://www.shipagency.ru/main/port_murmansk/fish"><h3>Рыбный</h3><span>Мурманский морской рыбный порт</span></a>
+      <a class="port" href="http://www.shipagency.ru/main/port_murmansk/trade"><h3>Торговый</h3><span>Мурманский морской торговый порт</span></a>
+      <a class="port" href="http://www.shipagency.ru/main/port_murmansk/pass-port/"><h3>Пассажирский</h3><span>Пассажирский порт Мурманска</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="news" class="tint">
+  <div class="wrap news">
+    <div>
+      <h2>Новости</h2>
+      <p class="lead" style="margin-bottom:28px">Что происходит в рыбной отрасли и в нашей компании.</p>
+      <a class="item" href="http://www.shipagency.ru/s-nastupayushhim-novym-godom/">
+        <time datetime="2017-12-25">25.12.2017</time>
+        <div><h3>С наступающим Новым Годом!</h3><p>Дорогие друзья и единомышленники, коллектив группы компаний «Мыс Надежды» сердечно поздравляет…</p></div></a>
+      <a class="item" href="http://www.shipagency.ru/severyane-sobirayutsya-aktivno-uchastvovat-v-sezde/">
+        <time datetime="2017-12-25">25.12.2017</time>
+        <div><h3>Северяне собираются активно участвовать в съезде</h3><p>Координационный совет «Севрыба» и Союз рыбопромышленников Севера поддержали инициативу проведения в 2018…</p></div></a>
+      <a class="item" href="http://www.shipagency.ru/vlasti-i-biznes-gotovyatsya-k-perezaklyucheniyu-dogovorov-na-kvoty/">
+        <time datetime="2017-11-21">21.11.2017</time>
+        <div><h3>Власти и бизнес готовятся к перезаключению договоров на квоты</h3><p>Росрыболовство на прошлой неделе представило в Минсельхоз доработанный проект постановления о распределении…</p></div></a>
+      <p style="margin-top:24px"><a href="http://www.shipagency.ru/category/news/" style="font-weight:600;color:var(--sea)">Все новости</a></p>
+    </div>
+    <aside>
+      <div class="box">
+        <h3>Погода в Мурманске</h3>
+        <p>Прогноз для рейда и порта на две недели.</p>
+        <a class="link" href="http://www.gismeteo.ru/city/daily/3903/">Открыть на Gismeteo</a>
+      </div>
+      <div class="box">
+        <h3>Документы</h3>
+        <p>Раздел находится в стадии наполнения.</p>
+        <span class="soon">Скоро</span>
+      </div>
+      <div class="box">
+        <h3>Проекты</h3>
+        <p>Доска почёта и все реализованные проекты.</p>
+        <a class="link" href="http://www.shipagency.ru/main/all_projects/hall-of-fame/">Доска почёта</a><br>
+        <a class="link" href="http://www.shipagency.ru/category/proekty/">Все проекты</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="contacts" class="contact">
+  <div class="wrap grid">
+    <div>
+      <h2>Контакты</h2>
+      <p class="legal">Общество с ограниченной ответственностью «Мыс Надежда»</p>
+      <dl>
+        <dt>Телефон</dt><dd><a href="tel:+78152456127">[8152] 456127</a></dd>
+        <dt>Факс</dt><dd>[8152] 476112</dd>
+        <dt>Мобильный</dt><dd><a href="tel:+79633610099">+7 [963] 3610099</a></dd>
+        <dt>Email</dt><dd><a href="mailto:info@shipagency.ru">info@shipagency.ru</a></dd>
+      </dl>
+      <p style="margin-top:28px"><a href="http://shipagency.ru/main/about/contacts-2/" style="color:#9DB6C4">Полные контакты на сайте</a></p>
+    </div>
+    <div>
+      <h2 style="font-size:24px">Напишите нам</h2>
+      <div class="f" id="form">
+        <div class="r">
+          <label>Ваше имя<input id="n" autocomplete="name"></label>
+          <label>Контактный телефон<input id="p" type="tel" autocomplete="tel"></label>
+        </div>
+        <label>Email<input id="e" type="email" autocomplete="email"></label>
+        <label>Сообщение<textarea id="m"></textarea></label>
+        <button class="btn main" type="button" id="send">Отправить сообщение</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>О компании</h4><ul>
+        <li><a href="http://www.shipagency.ru/main/about/">Мыс Надежда</a></li>
+        <li><a href="http://www.shipagency.ru/main/about/personal-2/">Сотрудники</a></li>
+        <li><a href="http://www.shipagency.ru/main/about/contacts-2/">Контакты</a></li>
+        <li><a href="http://www.shipagency.ru/main/port_murmansk/">Порт Мурманск</a></li></ul></div>
+      <div><h4>Услуги</h4><ul>
+        <li><a href="http://www.shipagency.ru/main/services-2/shipping-agency-service-2/">Агентирование</a></li>
+        <li><a href="http://www.shipagency.ru/main/services-2/bunkering-2/">Бункеровка</a></li>
+        <li><a href="http://www.shipagency.ru/main/services-2/crewing-2/">Крюинг</a></li>
+        <li><a href="http://www.shipagency.ru/main/services-2/supply-2/">Снабжение</a></li></ul></div>
+      <div><h4>Ещё</h4><ul>
+        <li><a href="http://www.shipagency.ru/main/services-2/delivery-crew-2/">Доставка экипажа</a></li>
+        <li><a href="http://www.shipagency.ru/main/services-2/survey-2/">Сюрвей</a></li>
+        <li><a href="http://www.shipagency.ru/main/services-2/chartering-2/">Фрахтование</a></li>
+        <li><a href="http://www.shipagency.ru/main/services-2/forwarding-2/">Экспедирование</a></li></ul></div>
+      <div><h4>Проекты</h4><ul>
+        <li><a href="http://www.shipagency.ru/main/all_projects/hall-of-fame/">Доска почёта</a></li>
+        <li><a href="http://www.shipagency.ru/category/proekty/">Все проекты</a></li>
+        <li><a href="http://www.shipagency.ru/category/news/">Новости</a></li>
+        <li><a href="http://shipagency.ru/wallpapers-2/">Wallpapers</a></li></ul></div>
+      <div><h4>Полезное</h4><ul>
+        <li><a href="http://www.mapm.ru/">Администрация порта</a></li>
+        <li><a href="http://www.portmurmansk.ru/">Торговый порт</a></li>
+        <li><a href="http://www.portofmurmansk.ru/">Рыбный порт</a></li>
+        <li><a href="http://www.srps.ru/index.php/main.html">СРПС</a></li>
+        <li><a href="http://www.norvegia.ru/">Норвегия</a></li></ul></div>
+    </div>
+    <div class="end"><span>© ООО «Мыс Надежда», Мурманск</span><a href="http://www.jacobson.ru">Дизайн-студия Jacobson</a></div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('send').addEventListener('click',function(){
+  var v=function(i){return document.getElementById(i).value.trim()};
+  var body='Имя: '+v('n')+'\nТелефон: '+v('p')+'\nEmail: '+v('e')+'\n\n'+v('m');
+  location.href='mailto:info@shipagency.ru?subject='+encodeURIComponent('Сообщение с сайта')+'&body='+encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
